@@ -1,0 +1,41 @@
+You are a senior product engineer. Generate a complete Commissioner (Sales) dashboard and backend support for Next.js + Supabase:
+
+1) UI components:
+   - Hero KPIs: lifetime earnings, pending commissions, available for payout, conversion rate, active leads.
+   - Leads Kanban: New → Contacted → Qualified → Proposal Sent → Deposit Paid → In Progress → Closed/Lost.
+   - Lead detail modal: contact info, qualification checklist, files, notes, auto-proposal builder.
+   - Proposal builder: templates, milestone defaults (deposit=43%), PDF preview, send email button.
+   - Project workspace link/button (upon deposit) that opens the Project Page.
+   - Commission Ledger: each commission entry, status (pending/available/paid), referral earnings (5% override), tax info.
+   - Payout request flow: KYC form, request, status, history.
+   - Referral/Team: invite commissioner modal, referral tracking tree, training assets.
+   - Marketing assets: shareable landing page creator with UTM tracking to attribute leads.
+
+2) Workflows:
+   - Create lead → follow-up reminders → attach documents → send proposal.
+   - On deposit: convert lead to project via Edge Function `createProjectFromProposal`.
+   - Commission calculation: store entries in `commission_entries` table.
+   - Request payout: create `payout_requests` record.
+
+3) Supabase schema:
+   - leads { id, commissioner_id, name, contact, budget_range, status, created_at }
+   - proposals { id, lead_id, commissioner_id, milestones, total_value, status }
+   - commission_entries { id, project_id, commissioner_id, amount, percentage, status }
+   - payout_requests { id, user_id, amount, method, status, created_at }
+
+4) Realtime & notifications:
+   - Subscribe to leads and commission_entries for realtime updates.
+   - Send email via Resend when a proposal is sent and when deposit is paid.
+
+5) Security:
+   - Commissioners can only access leads where `commissioner_id == auth.uid()`.
+   - Commission ledger view limited to their own entries.
+
+6) Acceptance criteria:
+   - Proposal send includes tracked short link and email via Resend.
+   - Lead->Project conversion is atomic.
+
+7) Deliverables:
+   - React components and pages.
+   - Edge Functions for proposal send, createProjectFromProposal, requestPayout.
+   - RLS rules.

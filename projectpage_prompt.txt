@@ -1,0 +1,42 @@
+You are a senior product designer+engineer. Build a single Project Page for creatives.ke used by Client, Commissioner, Developer and Admin.
+
+1) UI Layout (Bento-style):
+   - Top (sticky): project title, ID, status pill, animated progress bar, deadline, escrow badge, share link button.
+   - Left: Participants list with avatars, verification badges, presence indicator.
+   - Center: Tabbed content: Overview | Milestones | Communication | Files | Payments | QA/UAT | Activity Log.
+   - Right: Quick actions & CTA stack, next steps card.
+
+2) Milestone UX:
+   - Each milestone card: title, description, amount, due date, progress ring.
+   - Expandable details: deliverables checklist, demo links, submit/approve controls.
+
+3) Communication:
+   - Threaded chat with messages grouped by milestone.
+   - @mentions, file uploads, video demo embed.
+
+4) Files & Versions:
+   - Attachments list with version history, uploader, timestamp.
+
+5) Activity Log:
+   - Immutable activity stream.
+
+6) Shareable link:
+   - Implement tokens and Edge Function to return read-only snapshot.
+
+7) Realtime:
+   - Use Supabase Realtime for messages, milestones, submissions.
+   - Presence indicators.
+
+8) Animations & UX polish:
+   - Smooth progress bar animations.
+   - Confetti burst on milestone approval.
+   - Colors: Orange (#FF7A00) ↔ Black (#0B0B0B) gradient.
+
+9) Security:
+   - Role-based UI controls.
+   - RLS rules.
+
+10) Deliverables:
+    - Next.js React ProjectPage component.
+    - Edge Function for share token.
+    - SQL schema snippets.

@@ -1,0 +1,35 @@
+You are a senior backend engineer. Produce a Supabase PostgreSQL schema and RLS rules for creatives.ke:
+
+1) Tables:
+   - profiles (mirrors auth.users)
+   - projects
+   - project_participants
+   - milestones
+   - tasks
+   - submissions
+   - messages
+   - attachments
+   - escrow_transactions
+   - commission_entries
+   - payout_requests
+   - leads
+   - proposals
+   - disputes
+   - audit_logs
+   - notifications
+   - shares
+
+2) Security Rules (RLS):
+   - isAdmin(), isParticipant(projectId), etc.
+   - Enforce role-based access to all tables.
+
+3) Edge Functions:
+   - Paystack webhook handler.
+   - Milestone submission & approval.
+   - Dispute resolution.
+
+4) Indexing & Performance.
+
+5) Deliverables:
+   - SQL migration file.
+   - RLS policy snippets.

@@ -1,0 +1,34 @@
+You are a senior fullstack engineer. Generate a Developer Dashboard for Next.js + Supabase:
+
+1) UI components:
+   - Hero: active projects, pending approvals, pending payouts, avg response time.
+   - Project Workspace: requirements, milestones list, tasks, attachments, repo + CI status, staging URL.
+   - Submit Milestone modal: fields: milestoneId, commitHash, stagingUrl, releaseNotes, demoVideoUrl, testReport, attachments.
+   - Credentials Vault access request UI.
+   - Time tracker & manual time entry.
+   - QA & bugs panel (create bug, link to milestone, severity).
+   - Payout panel: view pending payouts, request payout, KYC status.
+
+2) Workflows:
+   - Connect Git repo (OAuth) → store repo metadata.
+   - On commit with commit message containing tags auto-create a submission stub.
+   - Submit Milestone flow → writes `submissions` table → notifies participants → attaches UAT checklist.
+   - On approval: Edge Function triggers escrow release.
+
+3) Supabase schema:
+   - submissions { id, milestone_id, project_id, submitted_by, commit_hash, staging_url, status, created_at }
+   - tasks { id, milestone_id, assigned_to, title, estimate_hours, spent_hours, status }
+   - repos { id, project_id, provider, repo_url }
+
+4) Security:
+   - Developers can edit tasks and submissions for projects where they are assigned.
+   - RLS rules enforced.
+
+5) Acceptance criteria:
+   - Submitting a milestone notifies client & commissioner.
+   - GitHub webhook flow creates submission stub.
+
+6) Deliverables:
+   - React components.
+   - Edge Functions: githubWebhookHandler, handleSubmissionApproval, createEscrowRelease.
+   - RLS rules.

@@ -1,0 +1,43 @@
+You are a senior fullstack product engineer. Generate a production-ready Admin Dashboard app for a digital agency marketplace using Next.js hosted on Netlify and Supabase backend (PostgreSQL, Storage, Edge Functions). Produce:
+
+1) UI components (React + Tailwind):
+   - Admin Home: KPIs (total users, active projects, escrow balance, platform revenue, open disputes), charts (last 30 days), search bar.
+   - User Management page: list + filters by role/status, detail modal to view profile, KYC docs, impersonate button, suspend/unban.
+   - Projects page: filter by status, risk score, value, search, bulk actions (freeze, reassign dev, force refund).
+   - Escrow & Payments: ledger view, manual release, create reversing entry, 110% refund flow, payout queue.
+   - Dispute Center: dispute list, evidence viewer (files + messages + commits), decision UI (refund, partial, reassign), attach admin note.
+   - Audit Logs: paginated, filterable, immutable entries.
+   - System Settings: commission %, deposit %, SLA values, feature flags.
+   - Admin Notifications & Alerts panel.
+
+2) Interactions & workflows:
+   - Impersonation creates a short-lived session token (Edge Function) and logs an audit entry.
+   - Dual-approval for refunds > threshold (configurable).
+   - Admin override flow: change milestone status → create audit entry → optional auto-notify participants.
+   - Bulk CSV export of reports.
+
+3) Supabase schema (tables) used by admin pages:
+   - profiles { id (uuid), email, role, status, kyc_status, created_at, metadata }
+   - projects { id, title, status, total_value, escrow_balance, risk_score, created_at }
+   - escrow_transactions { id, project_id, type, amount, balance_after, created_by, created_at }
+   - disputes { id, project_id, raised_by, status, evidence, admin_decision }
+   - audit_logs { id, actor_id, action, resource_type, resource_id, payload, created_at }
+
+4) Edge Functions & API endpoints:
+   - createImpersonationToken(adminUid, targetUid)
+   - releaseEscrow(projectId, amount)
+   - resolveDispute(disputeId, resolution)
+
+5) Security & RLS:
+   - Only admin role can access admin endpoints & tables.
+   - Impersonation allowed only if user.role == 'admin'.
+
+7) Acceptance criteria:
+   - All admin actions must generate an audit_logs entry.
+   - Refunds > threshold require two admin approvals.
+   - Admin can’t delete payments records — only append corrections.
+
+8) Deliverables:
+   - React components with Tailwind classes.
+   - SQL schema and RLS rules.
+   - Edge Functions (TS).

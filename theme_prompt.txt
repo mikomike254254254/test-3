@@ -1,0 +1,21 @@
+You are a UI/UX engineer. Produce a complete theme + Tailwind config for creatives.ke with Orange ↔ Black palette:
+
+1) Colors:
+   - Primary Orange: #FF7A00
+   - Primary Orange Dark: #FF4C00
+   - Accent Black: #0B0B0B
+   - Background: #FFFFFF / #0A0A0A (dark)
+
+2) Gradients:
+   - Header: linear-gradient(90deg, #FF7A00 0%, #FF4C00 50%, #0B0B0B 100%)
+   - Button: linear-gradient(180deg, #FF7A00, #FF4C00)
+
+3) UI components:
+   - Bento-style layout reference (Crextio).
+   - Black framed cards in light mode.
+   - Inter + Poppins fonts.
+
+4) Deliverables:
+   - Tailwind config snippet.
+   - CSS variables.
+   - Example Header component.
